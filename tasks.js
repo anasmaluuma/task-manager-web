@@ -1,4 +1,4 @@
-// Logique de Task Manager.
+﻿// Logique de Task Manager.
 // Aucune ligne de ce fichier ne touche à la page web :
 // ces fonctions sont utilisées par le navigateur ET testées par Node.js.
 
@@ -34,7 +34,14 @@ function removeTask(tasks, index) {
     return tasks;
 }
 
+// Compte les tâches qui restent à faire.
+function countRemaining(tasks) {
+    return tasks.filter(function (task) {
+        return !task.done;
+    }).length;
+}
+
 // Rend les fonctions disponibles pour les tests (Node.js)
 if (typeof module !== "undefined") {
-    module.exports = { defaultTasks, addTask, toggleTask, removeTask };
+    module.exports = { defaultTasks, addTask, toggleTask, removeTask, countRemaining };
 }
